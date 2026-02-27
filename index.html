@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🪼 ربات اختاپوس</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --deep: #020b18;
+  --abyss: #010810;
+  --ocean1: #003554;
+  --ocean2: #006494;
+  --glow-blue: #00d4ff;
+  --glow-teal: #00ffcc;
+  --glow-purple: #7b2fff;
+  --jellyfish: #ff6eb4;
+  --biolum: #00ffe5;
+  --foam: rgba(255,255,255,0.07);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--abyss);
+  font-family: 'Vazirmatn', sans-serif;
+  color: #fff;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ── CUSTOM CURSOR ── */
+.cursor {
+  width: 20px; height: 20px;
+  border: 2px solid var(--glow-teal);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.1s, background 0.2s;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: screen;
+}
+.cursor-dot {
+  width: 6px; height: 6px;
+  background: var(--glow-teal);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: screen;
+}
+
+/* ── OCEAN BACKGROUND ── */
+.ocean-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.ocean-bg canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.depth-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0,15,40,0.6) 0%,
+    rgba(0,5,20,0.4) 50%,
+    rgba(0,2,10,0.8) 100%
+  );
+}
+
+/* ── BUBBLES ── */
+.bubbles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.bubble {
+  position: absolute;
+  bottom: -50px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, rgba(255,255,255,0.3), rgba(0,212,255,0.05));
+  border: 1px solid rgba(0,212,255,0.3);
+  animation: rise linear infinite;
+}
+
+@keyframes rise {
+  0% { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 0.6; }
+  100% { transform: translateY(-110vh) translateX(var(--drift)) scale(0.5); opacity: 0; }
+}
+
+/* ── LIGHT RAYS ── */
+.rays {
+  position: fixed;
+  top: -20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200%;
+  height: 80vh;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.06;
+}
+
+.ray {
+  position: absolute;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(180deg, var(--glow-teal), transparent);
+  transform-origin: top center;
+  animation: rayPulse ease-in-out infinite;
+}
+
+@keyframes rayPulse {
+  0%, 100% { opacity: 0.3; transform: scaleX(1) rotate(var(--angle)); }
+  50% { opacity: 1; transform: scaleX(3) rotate(var(--angle)); }
+}
+
+/* ── MAIN CONTAINER ── */
+.container {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 60px 24px 80px;
+  position: relative;
+  z-index: 10;
+}
+
+/* ── HERO ── */
+.hero {
+  text-align: center;
+  padding: 40px 0 60px;
+  position: relative;
+}
+
+.jellyfish-wrapper {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 30px;
+}
+
+.jellyfish-main {
+  font-size: 110px;
+  display: block;
+  animation: jellyfloat 4s ease-in-out infinite;
+  filter: drop-shadow(0 0 40px rgba(0,255,229,0.5)) drop-shadow(0 0 80px rgba(0,212,255,0.3));
+}
+
+.jellyfish-glow {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(0,255,229,0.15) 0%, transparent 70%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: glowPulse 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes jellyfloat {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  25% { transform: translateY(-15px) rotate(2deg); }
+  75% { transform: translateY(-8px) rotate(-1deg); }
+}
+
+@keyframes glowPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
+  50% { transform: translate(-50%, -50%) scale(1.3); opacity: 0.4; }
+}
+
+.hero-eyebrow {
+  font-size: 12px;
+  letter-spacing: 6px;
+  color: var(--glow-teal);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  opacity: 0.8;
+}
+
+.hero-title {
+  font-size: clamp(36px, 8vw, 68px);
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 14px;
+  position: relative;
+}
+
+.hero-title .line1 {
+  display: block;
+  background: linear-gradient(135deg, #fff 0%, var(--glow-teal) 50%, var(--glow-blue) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 30px rgba(0,255,229,0.4));
+}
+
+.hero-title .line2 {
+  display: block;
+  background: linear-gradient(135deg, var(--glow-blue), var(--jellyfish));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  font-size: 16px;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 2px;
+  font-weight: 300;
+}
+
+/* ── SECTION TITLE ── */
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.section-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--glow-teal), transparent);
+  opacity: 0.3;
+}
+
+.section-label {
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: var(--glow-teal);
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+/* ── PLAN CARDS ── */
+.plans-grid {
+  display: grid;
+  gap: 28px;
+}
+
+.plan-card {
+  position: relative;
+  border-radius: 28px;
+  overflow: hidden;
+  animation: fadeSlideUp 0.8s cubic-bezier(.16,1,.3,1) both;
+}
+
+.plan-card:nth-child(2) { animation-delay: 0.2s; }
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(50px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Glass effect */
+.card-glass {
+  background: linear-gradient(
+    135deg,
+    rgba(0,80,120,0.25) 0%,
+    rgba(0,30,60,0.4) 50%,
+    rgba(0,15,40,0.5) 100%
+  );
+  border: 1px solid rgba(0,212,255,0.15);
+  border-radius: 28px;
+  backdrop-filter: blur(20px);
+  padding: 40px;
+  position: relative;
+  transition: transform 0.4s cubic-bezier(.16,1,.3,1), box-shadow 0.4s;
+}
+
+.plan-card:hover .card-glass {
+  transform: translateY(-6px);
+  box-shadow: 0 40px 80px rgba(0,0,0,0.5), 0 0 60px rgba(0,212,255,0.08);
+}
+
+/* Top glow line */
+.card-glass::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 10%; right: 10%;
+  height: 1px;
+  border-radius: 50%;
+}
+
+.card-vip .card-glass::before {
+  background: linear-gradient(90deg, transparent, var(--glow-teal), transparent);
+  box-shadow: 0 0 20px var(--glow-teal);
+}
+
+.card-builder .card-glass::before {
+  background: linear-gradient(90deg, transparent, var(--jellyfish), transparent);
+  box-shadow: 0 0 20px var(--jellyfish);
+}
+
+/* Corner ornament */
+.card-glass::after {
+  content: '';
+  position: absolute;
+  top: -1px; right: -1px;
+  width: 80px; height: 80px;
+  border-top: 1px solid;
+  border-right: 1px solid;
+  border-radius: 0 28px 0 0;
+}
+
+.card-vip .card-glass::after { border-color: rgba(0,255,229,0.3); }
+.card-builder .card-glass::after { border-color: rgba(255,110,180,0.3); }
+
+/* Inner glow bg */
+.card-bg-glow {
+  position: absolute;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  filter: blur(80px);
+  top: -100px; right: -100px;
+  pointer-events: none;
+  opacity: 0.12;
+}
+
+.card-vip .card-bg-glow { background: var(--glow-teal); }
+.card-builder .card-bg-glow { background: var(--jellyfish); }
+
+/* ── PLAN HEADER ── */
+.plan-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 32px;
+  position: relative;
+}
+
+.plan-header-left { display: flex; align-items: center; gap: 18px; }
+
+.plan-icon-wrap {
+  width: 64px; height: 64px;
+  border-radius: 18px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 34px;
+  position: relative;
+}
+
+.card-vip .plan-icon-wrap {
+  background: linear-gradient(135deg, rgba(0,255,229,0.15), rgba(0,212,255,0.05));
+  border: 1px solid rgba(0,255,229,0.25);
+  box-shadow: 0 0 30px rgba(0,255,229,0.1);
+}
+
+.card-builder .plan-icon-wrap {
+  background: linear-gradient(135deg, rgba(255,110,180,0.15), rgba(123,47,255,0.05));
+  border: 1px solid rgba(255,110,180,0.25);
+  box-shadow: 0 0 30px rgba(255,110,180,0.1);
+}
+
+.plan-name {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+}
+
+.card-vip .plan-name {
+  background: linear-gradient(135deg, #fff, var(--glow-teal));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.card-builder .plan-name {
+  background: linear-gradient(135deg, #fff, var(--jellyfish));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.plan-tagline {
+  font-size: 13px;
+  color: rgba(255,255,255,0.4);
+  font-weight: 300;
+  margin-top: 4px;
+  letter-spacing: 1px;
+}
+
+.plan-badge-new {
+  padding: 6px 16px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.card-vip .plan-badge-new {
+  background: linear-gradient(135deg, rgba(0,255,229,0.2), rgba(0,212,255,0.1));
+  border: 1px solid rgba(0,255,229,0.3);
+  color: var(--glow-teal);
+}
+
+.card-builder .plan-badge-new {
+  background: linear-gradient(135deg, rgba(255,110,180,0.2), rgba(123,47,255,0.1));
+  border: 1px solid rgba(255,110,180,0.3);
+  color: var(--jellyfish);
+}
+
+/* ── FEATURES ── */
+.features-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+@media (max-width: 560px) {
+  .features-grid { grid-template-columns: 1fr; }
+  .plan-header { flex-direction: column; gap: 16px; }
+}
+
+.feat-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 16px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.05);
+  transition: all 0.25s;
+  cursor: default;
+}
+
+.feat-item:hover {
+  background: rgba(0,212,255,0.05);
+  border-color: rgba(0,212,255,0.15);
+  transform: translateX(-3px);
+}
+
+.feat-emoji { font-size: 20px; flex-shrink: 0; }
+
+.feat-text { font-size: 13px; line-height: 1.5; color: rgba(255,255,255,0.75); }
+.feat-text strong { color: #fff; font-weight: 700; }
+
+/* ── TAGS ── */
+.tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.tag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  transition: all 0.2s;
+}
+
+.tag:hover { transform: translateY(-2px); }
+
+.tag-teal { background: rgba(0,255,229,0.08); border: 1px solid rgba(0,255,229,0.25); color: var(--glow-teal); }
+.tag-blue { background: rgba(0,212,255,0.08); border: 1px solid rgba(0,212,255,0.25); color: var(--glow-blue); }
+.tag-pink { background: rgba(255,110,180,0.08); border: 1px solid rgba(255,110,180,0.25); color: var(--jellyfish); }
+.tag-purple { background: rgba(123,47,255,0.08); border: 1px solid rgba(123,47,255,0.25); color: #b07dff; }
+.tag-white { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); color: rgba(255,255,255,0.6); }
+
+/* ── PRICE BOX ── */
+.price-section {
+  background: rgba(0,0,0,0.25);
+  border-radius: 20px;
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid rgba(255,255,255,0.06);
+  position: relative;
+  overflow: hidden;
+}
+
+.price-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  opacity: 0.04;
+}
+
+.card-vip .price-section::before { background: radial-gradient(circle at 80% 50%, var(--glow-teal), transparent); }
+.card-builder .price-section::before { background: radial-gradient(circle at 80% 50%, var(--jellyfish), transparent); }
+
+.price-meta { position: relative; }
+.price-duration-label {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+  margin-bottom: 4px;
+}
+
+.price-duration-val {
+  font-size: 15px;
+  color: rgba(255,255,255,0.6);
+  font-weight: 400;
+}
+
+.price-amount {
+  position: relative;
+  text-align: left;
+}
+
+.price-number {
+  font-size: 48px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+
+.price-currency {
+  font-size: 16px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.5);
+  margin-right: 6px;
+}
+
+.card-vip .price-number { color: var(--glow-teal); text-shadow: 0 0 30px rgba(0,255,229,0.5); }
+.card-builder .price-number { color: var(--jellyfish); text-shadow: 0 0 30px rgba(255,110,180,0.5); }
+
+/* ── DIVIDER ── */
+.ocean-divider {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin: 40px 0;
+  opacity: 0.4;
+}
+
+.ocean-divider::before,
+.ocean-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0,212,255,0.5), transparent);
+}
+
+.ocean-divider span { font-size: 22px; animation: jellyfloat 3s ease-in-out infinite; }
+
+/* ── CONTACT ── */
+.contact-wrap {
+  text-align: center;
+  padding: 50px 30px;
+  background: linear-gradient(135deg, rgba(0,50,80,0.3), rgba(0,20,50,0.5));
+  border-radius: 28px;
+  border: 1px solid rgba(0,212,255,0.1);
+  position: relative;
+  overflow: hidden;
+  animation: fadeSlideUp 0.8s cubic-bezier(.16,1,.3,1) 0.4s both;
+}
+
+.contact-wrap::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: radial-gradient(circle at 50% 0%, rgba(0,255,229,0.04) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.contact-jellyfish {
+  font-size: 56px;
+  display: block;
+  margin-bottom: 12px;
+  animation: jellyfloat 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 20px rgba(0,255,229,0.4));
+}
+
+.contact-title {
+  font-size: 22px;
+  font-weight: 900;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, #fff, var(--glow-teal));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.contact-sub {
+  font-size: 14px;
+  color: rgba(255,255,255,0.35);
+  margin-bottom: 28px;
+  font-weight: 300;
+}
+
+.contact-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 40px;
+  background: linear-gradient(135deg, rgba(0,255,229,0.15), rgba(0,212,255,0.08));
+  border: 1px solid rgba(0,255,229,0.35);
+  border-radius: 50px;
+  color: var(--glow-teal);
+  font-size: 18px;
+  font-weight: 700;
+  font-family: 'Vazirmatn', sans-serif;
+  letter-spacing: 1px;
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(.16,1,.3,1);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0,255,229,0.2), rgba(0,212,255,0.1));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.contact-btn:hover::before { opacity: 1; }
+
+.contact-btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 20px 60px rgba(0,255,229,0.2), 0 0 0 1px rgba(0,255,229,0.4);
+}
+
+.contact-btn .btn-icon { font-size: 22px; }
+
+.rubika-note {
+  margin-top: 16px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.25);
+  letter-spacing: 1px;
+}
+
+/* ── WARNING ── */
+.warning-wrap {
+  margin-top: 28px;
+  padding: 24px 28px;
+  background: rgba(255,160,0,0.05);
+  border-radius: 18px;
+  border: 1px solid rgba(255,160,0,0.15);
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  animation: fadeSlideUp 0.8s cubic-bezier(.16,1,.3,1) 0.5s both;
+}
+
+.warn-icon-big { font-size: 30px; flex-shrink: 0; }
+
+.warn-content h4 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffb347;
+  margin-bottom: 8px;
+}
+
+.warn-content p {
+  font-size: 13px;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.9;
+}
+
+.warn-content strong { color: #ff8c00; font-weight: 700; }
+
+/* ── FOOTER ── */
+.footer {
+  text-align: center;
+  margin-top: 60px;
+  padding-top: 30px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  color: rgba(255,255,255,0.15);
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+/* ── SCAN LINES ── */
+.scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.03) 2px,
+    rgba(0,0,0,0.03) 4px
+  );
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--abyss); }
+::-webkit-scrollbar-thumb { background: rgba(0,212,255,0.3); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- Ocean background -->
+<div class="ocean-bg">
+  <canvas id="oceanCanvas"></canvas>
+  <div class="depth-gradient"></div>
+</div>
+
+<!-- Scan lines -->
+<div class="scanlines"></div>
+
+<!-- Bubbles -->
+<div class="bubbles" id="bubbles"></div>
+
+<!-- Light rays -->
+<div class="rays" id="rays"></div>
+
+<!-- ══════════════════════════════════════════ -->
+<div class="container">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="jellyfish-wrapper">
+      <span class="jellyfish-main">🪼</span>
+      <div class="jellyfish-glow"></div>
+    </div>
+    <p class="hero-eyebrow">ربات مدیریت گروه</p>
+    <h1 class="hero-title">
+      <span class="line1">اختاپوس</span>
+      <span class="line2">هوشمند</span>
+    </h1>
+    <p class="hero-sub">از اعماق دریا، برای گروه شما</p>
+  </section>
+
+  <!-- PLANS LABEL -->
+  <div class="section-title">
+    <div class="section-line"></div>
+    <span class="section-label">پلن‌های اشتراک</span>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="plans-grid">
+
+    <!-- ── VIP CARD ── -->
+    <div class="plan-card card-vip">
+      <div class="card-glass">
+        <div class="card-bg-glow"></div>
+
+        <div class="plan-header">
+          <div class="plan-header-left">
+            <div class="plan-icon-wrap">🪼</div>
+            <div>
+              <div class="plan-name">پلن VIP</div>
+              <div class="plan-tagline">پیشنهاد ویژه برای گروه شما</div>
+            </div>
+          </div>
+          <div class="plan-badge-new">پیشنهادی</div>
+        </div>
+
+        <div class="features-grid">
+          <div class="feat-item"><span class="feat-emoji">⚡</span><div class="feat-text"><strong>۲۴ ساعته فعال</strong> بدون هیچ قطعی</div></div>
+          <div class="feat-item"><span class="feat-emoji">🛑</span><div class="feat-text">اکانت <strong>از شما</strong> می‌باشد</div></div>
+          <div class="feat-item"><span class="feat-emoji">💥</span><div class="feat-text"><strong>یادگیری</strong> هر سخن با هر زبانی</div></div>
+          <div class="feat-item"><span class="feat-emoji">💬</span><div class="feat-text">سخنگو <strong>با ادب و بی‌ادب</strong></div></div>
+          <div class="feat-item"><span class="feat-emoji">🏆</span><div class="feat-text">فعال‌سازی <strong>اختصاصی</strong> برای شما</div></div>
+          <div class="feat-item"><span class="feat-emoji">🛡️</span><div class="feat-text"><strong>جلوگیری از فیلتر</strong> شدن گروه</div></div>
+          <div class="feat-item"><span class="feat-emoji">🎳</span><div class="feat-text">سرگرمی <strong>جوک و چالش</strong></div></div>
+          <div class="feat-item"><span class="feat-emoji">🔥</span><div class="feat-text"><strong>امکانات مدیریتی</strong> پیشرفته</div></div>
+          <div class="feat-item"><span class="feat-emoji">📌</span><div class="feat-text"><strong>ضد لینک</strong> پیشرفته</div></div>
+          <div class="feat-item"><span class="feat-emoji">✅</span><div class="feat-text">قابلیت <strong>چت با اعضا</strong></div></div>
+        </div>
+
+        <div class="tags-row">
+          <span class="tag tag-teal">🔥 ضد لینک</span>
+          <span class="tag tag-blue">🎳 سرگرمی</span>
+          <span class="tag tag-white">🎭 خوشامدگویی</span>
+          <span class="tag tag-teal">⏰ تایمر دستورات</span>
+          <span class="tag tag-blue">📊 آمار</span>
+        </div>
+
+        <div class="price-section">
+          <div class="price-meta">
+            <div class="price-duration-label">اشتراک</div>
+            <div class="price-duration-val">🗓️ ۳۰ روز</div>
+          </div>
+          <div class="price-amount">
+            <span class="price-currency">تومان</span>
+            <span class="price-number">50</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ocean-divider">
+      <span>🪼</span>
+    </div>
+
+    <!-- ── BUILDER CARD ── -->
+    <div class="plan-card card-builder">
+      <div class="card-glass">
+        <div class="card-bg-glow"></div>
+
+        <div class="plan-header">
+          <div class="plan-header-left">
+            <div class="plan-icon-wrap">🎩</div>
+            <div>
+              <div class="plan-name">پلن سازنده</div>
+              <div class="plan-tagline">اشتراک فوق ویژه | مجوز فروش</div>
+            </div>
+          </div>
+          <div class="plan-badge-new">فوق ویژه</div>
+        </div>
+
+        <div class="features-grid">
+          <div class="feat-item"><span class="feat-emoji">👑</span><div class="feat-text"><strong>سازنده اصلی</strong> ربات هستید</div></div>
+          <div class="feat-item"><span class="feat-emoji">✅</span><div class="feat-text"><strong>مجوز فروش</strong> به دیگران دارید</div></div>
+          <div class="feat-item"><span class="feat-emoji">🔢</span><div class="feat-text">فعال در <strong>۵ گروه</strong> همزمان</div></div>
+          <div class="feat-item"><span class="feat-emoji">💰</span><div class="feat-text"><strong>تعیین قیمت</strong> اشتراک با خودتان</div></div>
+          <div class="feat-item"><span class="feat-emoji">⚡</span><div class="feat-text"><strong>۲۴ ساعته فعال</strong> بدون قطعی</div></div>
+          <div class="feat-item"><span class="feat-emoji">🛑</span><div class="feat-text">اکانت <strong>از شما</strong> می‌باشد</div></div>
+          <div class="feat-item"><span class="feat-emoji">💥</span><div class="feat-text"><strong>یادگیری</strong> هر سخن با هر زبانی</div></div>
+          <div class="feat-item"><span class="feat-emoji">🛡️</span><div class="feat-text"><strong>جلوگیری از فیلتر</strong> شدن گروه</div></div>
+          <div class="feat-item"><span class="feat-emoji">🎳</span><div class="feat-text">سرگرمی <strong>جوک و چالش</strong></div></div>
+          <div class="feat-item"><span class="feat-emoji">🔥</span><div class="feat-text"><strong>امکانات مدیریتی</strong> کامل</div></div>
+        </div>
+
+        <div class="tags-row">
+          <span class="tag tag-pink">🔥 ضد لینک</span>
+          <span class="tag tag-purple">🎳 سرگرمی</span>
+          <span class="tag tag-white">🎭 خوشامدگویی</span>
+          <span class="tag tag-pink">⏰ تایمر</span>
+          <span class="tag tag-purple">📊 آمار</span>
+        </div>
+
+        <div class="price-section">
+          <div class="price-meta">
+            <div class="price-duration-label">اشتراک</div>
+            <div class="price-duration-val">🗓️ ۱ ماه</div>
+          </div>
+          <div class="price-amount">
+            <span class="price-currency">تومان</span>
+            <span class="price-number">250</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end plans-grid -->
+
+  <div class="ocean-divider" style="margin: 50px 0 40px;">
+    <span>🌊</span>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="contact-wrap">
+    <span class="contact-jellyfish">🪼</span>
+    <h3 class="contact-title">جهت خرید و فعال‌سازی</h3>
+    <p class="contact-sub">با ادمین در روبیکا در ارتباط باشید</p>
+    <a class="contact-btn">
+      <span class="btn-icon">💬</span>
+      @admintorbo
+    </a>
+    <p class="rubika-note">به این آیدی در روبیکا پیام دهید</p>
+  </div>
+
+  <!-- WARNING -->
+  <div class="warning-wrap">
+    <span class="warn-icon-big">⚠️</span>
+    <div class="warn-content">
+      <h4>توجه — لطفاً با دقت بخوانید</h4>
+      <p>
+        کاربر گرامی، در صورت خرید اشتراک ربات، امکان انصراف بعدی وجود ندارد.
+        <strong>پول برگشت داده نمی‌شود ❗️</strong>
+        — قبل از خرید از انتخاب خود مطمئن باشید.
+      </p>
+    </div>
+  </div>
+
+  <div class="footer">
+    •————— ☆ ————— • ————— ☆ —————•
+    <br><br>🪼 ربات اختاپوس · مدیریت هوشمند گروه
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<script>
+// Cursor
+const cursor = document.getElementById('cursor');
+const dot = document.getElementById('cursorDot');
+let mx = 0, my = 0, cx = 0, cy = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  dot.style.left = mx + 'px';
+  dot.style.top = my + 'px';
+});
+
+function animCursor() {
+  cx += (mx - cx) * 0.15;
+  cy += (my - cy) * 0.15;
+  cursor.style.left = cx + 'px';
+  cursor.style.top = cy + 'px';
+  requestAnimationFrame(animCursor);
+}
+animCursor();
+
+document.querySelectorAll('a, .contact-btn, .feat-item, .tag').forEach(el => {
+  el.addEventListener('mouseenter', () => cursor.style.transform = 'translate(-50%,-50%) scale(2)');
+  el.addEventListener('mouseleave', () => cursor.style.transform = 'translate(-50%,-50%) scale(1)');
+});
+
+// ── OCEAN CANVAS ──
+const canvas = document.getElementById('oceanCanvas');
+const ctx = canvas.getContext('2d');
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+// Particles (plankton / bioluminescence)
+const particles = [];
+const PARTICLE_COUNT = 120;
+
+for (let i = 0; i < PARTICLE_COUNT; i++) {
+  particles.push({
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * window.innerHeight,
+    r: Math.random() * 2.5 + 0.5,
+    dx: (Math.random() - 0.5) * 0.4,
+    dy: (Math.random() - 0.5) * 0.3,
+    alpha: Math.random(),
+    alphaDir: (Math.random() - 0.5) * 0.015,
+    color: Math.random() > 0.5
+      ? `rgba(0,255,229,`
+      : Math.random() > 0.5
+        ? `rgba(0,212,255,`
+        : `rgba(123,47,255,`
+  });
+}
+
+// Waves
+let t = 0;
+
+function drawWaves() {
+  const w = canvas.width, h = canvas.height;
+
+  // Deep gradient
+  const grad = ctx.createLinearGradient(0, 0, 0, h);
+  grad.addColorStop(0, '#011a35');
+  grad.addColorStop(0.4, '#020f25');
+  grad.addColorStop(1, '#010810');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, w, h);
+
+  // Waves
+  const waves = [
+    { y: h * 0.25, amp: 25, freq: 0.005, speed: 0.4, alpha: 0.04, color: '#00d4ff' },
+    { y: h * 0.45, amp: 18, freq: 0.008, speed: 0.6, alpha: 0.03, color: '#00ffe5' },
+    { y: h * 0.65, amp: 30, freq: 0.004, speed: 0.3, alpha: 0.03, color: '#003554' },
+    { y: h * 0.82, amp: 22, freq: 0.007, speed: 0.5, alpha: 0.05, color: '#006494' },
+  ];
+
+  waves.forEach(wave => {
+    ctx.beginPath();
+    ctx.moveTo(0, wave.y);
+    for (let x = 0; x <= w; x += 4) {
+      const y = wave.y + Math.sin(x * wave.freq + t * wave.speed) * wave.amp
+                       + Math.cos(x * wave.freq * 0.5 + t * wave.speed * 0.7) * wave.amp * 0.5;
+      ctx.lineTo(x, y);
+    }
+    ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath();
+    ctx.fillStyle = wave.color;
+    ctx.globalAlpha = wave.alpha;
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  });
+}
+
+function drawParticles() {
+  particles.forEach(p => {
+    p.x += p.dx;
+    p.y += p.dy;
+    p.alpha += p.alphaDir;
+    if (p.alpha <= 0 || p.alpha >= 1) p.alphaDir *= -1;
+    if (p.x < 0) p.x = canvas.width;
+    if (p.x > canvas.width) p.x = 0;
+    if (p.y < 0) p.y = canvas.height;
+    if (p.y > canvas.height) p.y = 0;
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = p.color + p.alpha.toFixed(2) + ')';
+    ctx.fill();
+
+    // Glow
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r * 4, 0, Math.PI * 2);
+    const grd = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
+    grd.addColorStop(0, p.color + (p.alpha * 0.3).toFixed(2) + ')');
+    grd.addColorStop(1, 'transparent)'.replace('transparent)', 'rgba(0,0,0,0)'));
+    ctx.fillStyle = grd;
+    ctx.fill();
+  });
+}
+
+function loop() {
+  t += 0.008;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  drawWaves();
+  drawParticles();
+  requestAnimationFrame(loop);
+}
+loop();
+
+// ── BUBBLES ──
+const bubblesEl = document.getElementById('bubbles');
+function makeBubble() {
+  const b = document.createElement('div');
+  b.classList.add('bubble');
+  const size = Math.random() * 14 + 4;
+  b.style.cssText = `
+    width: ${size}px;
+    height: ${size}px;
+    left: ${Math.random() * 100}%;
+    --drift: ${(Math.random() - 0.5) * 80}px;
+    animation-duration: ${Math.random() * 8 + 5}s;
+    animation-delay: ${Math.random() * 4}s;
+    opacity: 0;
+  `;
+  bubblesEl.appendChild(b);
+  setTimeout(() => b.remove(), 14000);
+}
+setInterval(makeBubble, 400);
+
+// ── LIGHT RAYS ──
+const raysEl = document.getElementById('rays');
+for (let i = 0; i < 12; i++) {
+  const r = document.createElement('div');
+  r.classList.add('ray');
+  const angle = (Math.random() - 0.5) * 40;
+  r.style.cssText = `
+    left: ${30 + i * 4}%;
+    --angle: ${angle}deg;
+    animation-duration: ${3 + Math.random() * 4}s;
+    animation-delay: ${Math.random() * 3}s;
+    transform: rotate(${angle}deg);
+  `;
+  raysEl.appendChild(r);
+}
+
+// ── INTERSECTION OBSERVER for subtle entrance ──
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.style.opacity = '1';
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.plan-card, .contact-wrap, .warning-wrap').forEach(el => {
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
+
