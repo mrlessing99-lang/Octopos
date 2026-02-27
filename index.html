@@ -711,6 +711,164 @@ body {
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: var(--abyss); }
 ::-webkit-scrollbar-thumb { background: rgba(0,212,255,0.3); border-radius: 3px; }
+
+/* ── COMMANDS SECTION ── */
+.cmd-section { margin-top: 70px; }
+
+.cmd-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.cmd-tab {
+  padding: 10px 22px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: 'Vazirmatn', sans-serif;
+  cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.04);
+  color: rgba(255,255,255,0.45);
+  transition: all 0.25s;
+  letter-spacing: 0.5px;
+}
+
+.cmd-tab:hover { color: #fff; border-color: rgba(255,255,255,0.2); }
+
+.cmd-tab.active-user {
+  background: rgba(0,255,229,0.12);
+  border-color: rgba(0,255,229,0.4);
+  color: var(--glow-teal);
+  box-shadow: 0 0 20px rgba(0,255,229,0.1);
+}
+.cmd-tab.active-admin {
+  background: rgba(255,110,180,0.12);
+  border-color: rgba(255,110,180,0.4);
+  color: var(--jellyfish);
+  box-shadow: 0 0 20px rgba(255,110,180,0.1);
+}
+.cmd-tab.active-owner {
+  background: rgba(255,200,0,0.12);
+  border-color: rgba(255,200,0,0.4);
+  color: #ffc800;
+  box-shadow: 0 0 20px rgba(255,200,0,0.1);
+}
+
+.cmd-panel { display: none; }
+.cmd-panel.active { display: block; }
+
+.cmd-block {
+  background: rgba(0,30,60,0.4);
+  border: 1px solid rgba(0,212,255,0.1);
+  border-radius: 20px;
+  padding: 28px;
+  margin-bottom: 20px;
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s;
+}
+
+.cmd-block:hover { border-color: rgba(0,212,255,0.2); }
+
+.cmd-block::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+}
+
+.cmd-block.type-general::before { background: linear-gradient(90deg, transparent, rgba(0,255,229,0.5), transparent); }
+.cmd-block.type-reply::before { background: linear-gradient(90deg, transparent, rgba(0,212,255,0.5), transparent); }
+.cmd-block.type-mgmt::before { background: linear-gradient(90deg, transparent, rgba(255,110,180,0.5), transparent); }
+.cmd-block.type-owner-cmd::before { background: linear-gradient(90deg, transparent, rgba(255,200,0,0.5), transparent); }
+.cmd-block.type-owner-reply::before { background: linear-gradient(90deg, transparent, rgba(255,150,0,0.5), transparent); }
+
+.cmd-block-title {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: 1px;
+}
+
+.type-general .cmd-block-title { color: var(--glow-teal); }
+.type-reply .cmd-block-title { color: var(--glow-blue); }
+.type-mgmt .cmd-block-title { color: var(--jellyfish); }
+.type-owner-cmd .cmd-block-title { color: #ffc800; }
+.type-owner-reply .cmd-block-title { color: #ffa040; }
+
+.cmd-block-title .title-icon { font-size: 18px; }
+
+.cmd-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 8px;
+}
+
+.cmd-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 14px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.04);
+  transition: all 0.2s;
+  cursor: default;
+}
+
+.cmd-item:hover {
+  background: rgba(0,212,255,0.05);
+  border-color: rgba(0,212,255,0.12);
+  transform: translateX(-2px);
+}
+
+.cmd-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #e0f7ff;
+  font-family: monospace;
+  direction: rtl;
+}
+
+.type-general .cmd-item:hover .cmd-name { color: var(--glow-teal); }
+.type-reply .cmd-item:hover .cmd-name { color: var(--glow-blue); }
+.type-mgmt .cmd-item:hover .cmd-name { color: var(--jellyfish); }
+.type-owner-cmd .cmd-item:hover .cmd-name { color: #ffc800; }
+.type-owner-reply .cmd-item:hover .cmd-name { color: #ffa040; }
+
+.cmd-desc {
+  font-size: 11px;
+  color: rgba(255,255,255,0.35);
+  line-height: 1.4;
+}
+
+.cmd-count-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.badge-user { background: rgba(0,255,229,0.1); color: var(--glow-teal); border: 1px solid rgba(0,255,229,0.2); }
+.badge-admin { background: rgba(255,110,180,0.1); color: var(--jellyfish); border: 1px solid rgba(255,110,180,0.2); }
+.badge-owner { background: rgba(255,200,0,0.1); color: #ffc800; border: 1px solid rgba(255,200,0,0.2); }
+
+@media (max-width: 560px) {
+  .cmd-grid { grid-template-columns: 1fr 1fr; }
+  .cmd-tabs { gap: 8px; }
+  .cmd-tab { padding: 8px 14px; font-size: 12px; }
+}
 </style>
 </head>
 <body>
@@ -866,9 +1024,243 @@ body {
 
   </div><!-- end plans-grid -->
 
-  <div class="ocean-divider" style="margin: 50px 0 40px;">
-    <span>🌊</span>
+  <div class="ocean-divider" style="margin: 70px 0 50px;">
+    <span>🐙</span>
   </div>
+
+  <!-- ══ COMMANDS SECTION ══ -->
+  <section class="cmd-section">
+    <div class="section-title" style="margin-bottom:28px;">
+      <div class="section-line"></div>
+      <span class="section-label">راهنمای دستورات</span>
+      <div class="section-line"></div>
+    </div>
+
+    <!-- TABS -->
+    <div class="cmd-tabs">
+      <button class="cmd-tab active-user" onclick="switchTab('user',this)">👤 کاربر عادی</button>
+      <button class="cmd-tab" onclick="switchTab('admin',this)">🛡️ ادمین ویژه</button>
+      <button class="cmd-tab" onclick="switchTab('owner',this)">👑 مالک ربات</button>
+    </div>
+
+    <!-- ══ USER PANEL ══ -->
+    <div class="cmd-panel active" id="panel-user">
+      <div class="cmd-count-badge badge-user">👤 سطح دسترسی کاربر عادی</div>
+
+      <div class="cmd-block type-general">
+        <div class="cmd-block-title"><span class="title-icon">💬</span> دستورات عمومی (بدون ریپلای)</div>
+        <div class="cmd-grid">
+          <div class="cmd-item"><div class="cmd-name">اینفو · اینفوم · امارم</div><div class="cmd-desc">مشاهده اطلاعات خود</div></div>
+          <div class="cmd-item"><div class="cmd-name">تاس</div><div class="cmd-desc">پرتاب تاس</div></div>
+          <div class="cmd-item"><div class="cmd-name">ورژن · نسخه</div><div class="cmd-desc">نمایش نسخه ربات</div></div>
+          <div class="cmd-item"><div class="cmd-name">لینک</div><div class="cmd-desc">دریافت لینک گروه</div></div>
+          <div class="cmd-item"><div class="cmd-name">تاریخ · تقویم</div><div class="cmd-desc">نمایش تاریخ کامل</div></div>
+          <div class="cmd-item"><div class="cmd-name">ساعت</div><div class="cmd-desc">نمایش ساعت</div></div>
+          <div class="cmd-item"><div class="cmd-name">مالک</div><div class="cmd-desc">منشن کردن مالک گروه</div></div>
+          <div class="cmd-item"><div class="cmd-name">گوید گپ · گوید گروه</div><div class="cmd-desc">نمایش GUID گروه</div></div>
+          <div class="cmd-item"><div class="cmd-name">سکه</div><div class="cmd-desc">شیر یا خط</div></div>
+          <div class="cmd-item"><div class="cmd-name">جوک</div><div class="cmd-desc">ارسال جوک تصادفی</div></div>
+          <div class="cmd-item"><div class="cmd-name">چالش</div><div class="cmd-desc">ارسال چالش</div></div>
+          <div class="cmd-item"><div class="cmd-name">بیو</div><div class="cmd-desc">ارسال بیوگرافی</div></div>
+          <div class="cmd-item"><div class="cmd-name">فکت</div><div class="cmd-desc">ارسال facts جالب</div></div>
+          <div class="cmd-item"><div class="cmd-name">اعتراف</div><div class="cmd-desc">اعترافات</div></div>
+          <div class="cmd-item"><div class="cmd-name">دانستنی</div><div class="cmd-desc">دانستنی‌ها</div></div>
+          <div class="cmd-item"><div class="cmd-name">داستان</div><div class="cmd-desc">داستان کوتاه</div></div>
+          <div class="cmd-item"><div class="cmd-name">تکست · متن</div><div class="cmd-desc">متن تصادفی</div></div>
+          <div class="cmd-item"><div class="cmd-name">گنگ</div><div class="cmd-desc">متن گنگ</div></div>
+          <div class="cmd-item"><div class="cmd-name">انگیزشی</div><div class="cmd-desc">متن انگیزشی</div></div>
+          <div class="cmd-item"><div class="cmd-name">ذکر</div><div class="cmd-desc">ذکر</div></div>
+          <div class="cmd-item"><div class="cmd-name">فال</div><div class="cmd-desc">فال</div></div>
+          <div class="cmd-item"><div class="cmd-name">فال حافظ</div><div class="cmd-desc">فال حافظ (عکس)</div></div>
+          <div class="cmd-item"><div class="cmd-name">لقب · اصلم · مقامم</div><div class="cmd-desc">دریافت اطلاعات خود</div></div>
+          <div class="cmd-item"><div class="cmd-name">خوشامدگویی</div><div class="cmd-desc">متن خوش‌آمدگویی</div></div>
+          <div class="cmd-item"><div class="cmd-name">خدافظی</div><div class="cmd-desc">متن خداحافظی</div></div>
+          <div class="cmd-item"><div class="cmd-name">بنر</div><div class="cmd-desc">دریافت بنر گروه</div></div>
+          <div class="cmd-item"><div class="cmd-name">قوانین</div><div class="cmd-desc">دریافت قوانین</div></div>
+          <div class="cmd-item"><div class="cmd-name">محدودیت</div><div class="cmd-desc">محدودیت‌های گروه</div></div>
+          <div class="cmd-item"><div class="cmd-name">سازنده</div><div class="cmd-desc">منشن سازنده ربات</div></div>
+          <div class="cmd-item"><div class="cmd-name">پروفایل</div><div class="cmd-desc">عکس پروفایل</div></div>
+          <div class="cmd-item"><div class="cmd-name">بکگراند · والپیپر</div><div class="cmd-desc">عکس پس‌زمینه</div></div>
+          <div class="cmd-item"><div class="cmd-name">فتوگرافی</div><div class="cmd-desc">عکس photography</div></div>
+          <div class="cmd-item"><div class="cmd-name">ارز</div><div class="cmd-desc">نرخ ارز</div></div>
+          <div class="cmd-item"><div class="cmd-name">دقت</div><div class="cmd-desc">تست دقت</div></div>
+          <div class="cmd-item"><div class="cmd-name">حق</div><div class="cmd-desc">جملات حق</div></div>
+          <div class="cmd-item"><div class="cmd-name">عدد شانسی</div><div class="cmd-desc">عدد رندوم</div></div>
+          <div class="cmd-item"><div class="cmd-name">تعداد پیام</div><div class="cmd-desc">تعداد پیام‌های کاربر</div></div>
+          <div class="cmd-item"><div class="cmd-name">تعداد اخطار</div><div class="cmd-desc">تعداد اخطارهای کاربر</div></div>
+          <div class="cmd-item"><div class="cmd-name">پ ن پ</div><div class="cmd-desc">پیام‌های پ ن پ</div></div>
+        </div>
+      </div>
+
+      <div class="cmd-block type-reply">
+        <div class="cmd-block-title"><span class="title-icon">↩️</span> دستورات ریپلای (روی پیام دیگران)</div>
+        <div class="cmd-grid">
+          <div class="cmd-item"><div class="cmd-name">کشیده</div><div class="cmd-desc">کشیده کردن متن</div></div>
+          <div class="cmd-item"><div class="cmd-name">لش</div><div class="cmd-desc">لش کردن متن</div></div>
+          <div class="cmd-item"><div class="cmd-name">شکسته</div><div class="cmd-desc">شکسته کردن متن</div></div>
+          <div class="cmd-item"><div class="cmd-name">لقب · لقبش</div><div class="cmd-desc">نمایش لقب فرد</div></div>
+          <div class="cmd-item"><div class="cmd-name">اصل · اصلش</div><div class="cmd-desc">نمایش اصل فرد</div></div>
+          <div class="cmd-item"><div class="cmd-name">مقام · مقامش</div><div class="cmd-desc">نمایش مقام فرد</div></div>
+          <div class="cmd-item"><div class="cmd-name">گوید · گویدش</div><div class="cmd-desc">نمایش GUID فرد</div></div>
+          <div class="cmd-item"><div class="cmd-name">اینفو · اینفوش · امارش</div><div class="cmd-desc">اطلاعات کامل فرد</div></div>
+          <div class="cmd-item"><div class="cmd-name">تعداد پیام · پیامش</div><div class="cmd-desc">تعداد پیام‌های فرد</div></div>
+          <div class="cmd-item"><div class="cmd-name">تعداد اخطار · اخطارش</div><div class="cmd-desc">تعداد اخطارهای فرد</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ ADMIN PANEL ══ -->
+    <div class="cmd-panel" id="panel-admin">
+      <div class="cmd-count-badge badge-admin">🛡️ سطح دسترسی ادمین ویژه</div>
+
+      <div class="cmd-block type-mgmt">
+        <div class="cmd-block-title"><span class="title-icon">⚙️</span> دستورات مدیریتی عمومی</div>
+        <div class="cmd-grid">
+          <div class="cmd-item"><div class="cmd-name">کال · ویسکال</div><div class="cmd-desc">ایجاد/قطع ویس چت</div></div>
+          <div class="cmd-item"><div class="cmd-name">تنظیم</div><div class="cmd-desc">نمایش تنظیمات</div></div>
+          <div class="cmd-item"><div class="cmd-name">امار</div><div class="cmd-desc">نمایش آمار گروه</div></div>
+          <div class="cmd-item"><div class="cmd-name">ریست</div><div class="cmd-desc">نمایش دستورات ریست</div></div>
+          <div class="cmd-item"><div class="cmd-name">سرگرمی</div><div class="cmd-desc">دستورات سرگرمی</div></div>
+          <div class="cmd-item"><div class="cmd-name">تنظیمات · پنل</div><div class="cmd-desc">نمایش پنل تنظیمات</div></div>
+          <div class="cmd-item"><div class="cmd-name">گزارشات</div><div class="cmd-desc">گزارش‌های گروه</div></div>
+          <div class="cmd-item"><div class="cmd-name">نصب کتابخونه</div><div class="cmd-desc">نصب لایبرری‌ها</div></div>
+          <div class="cmd-item"><div class="cmd-name">داشبورد</div><div class="cmd-desc">نمایش داشبورد گروه</div></div>
+          <div class="cmd-item"><div class="cmd-name">لیست</div><div class="cmd-desc">لیست‌های مدیریتی</div></div>
+          <div class="cmd-item"><div class="cmd-name">امار گپ · امار گروه</div><div class="cmd-desc">آمار کامل گروه</div></div>
+          <div class="cmd-item"><div class="cmd-name">امار اعضا</div><div class="cmd-desc">آمار اعضا</div></div>
+          <div class="cmd-item"><div class="cmd-name">امار کل</div><div class="cmd-desc">آمار کلی (فایل)</div></div>
+          <div class="cmd-item"><div class="cmd-name">مرتب سازی</div><div class="cmd-desc">مرتب‌سازی کلمات سخنگو</div></div>
+          <div class="cmd-item"><div class="cmd-name">حذف بنر</div><div class="cmd-desc">حذف بنر گروه</div></div>
+          <div class="cmd-item"><div class="cmd-name">هوش مصنوعی</div><div class="cmd-desc">دستورات هوش مصنوعی</div></div>
+          <div class="cmd-item"><div class="cmd-name">پاکسازی تایمر</div><div class="cmd-desc">پاکسازی لیست تایمر</div></div>
+          <div class="cmd-item"><div class="cmd-name">بهینه سازی</div><div class="cmd-desc">بهینه‌سازی حافظه</div></div>
+          <div class="cmd-item"><div class="cmd-name">ریست داشبورد</div><div class="cmd-desc">ریست داشبورد</div></div>
+          <div class="cmd-item"><div class="cmd-name">ریست قفل ها</div><div class="cmd-desc">ریست قفل‌ها</div></div>
+          <div class="cmd-item"><div class="cmd-name">ریست دستورات</div><div class="cmd-desc">ریست وضعیت دستورات</div></div>
+          <div class="cmd-item"><div class="cmd-name">ریست قوانین</div><div class="cmd-desc">ریست قوانین</div></div>
+          <div class="cmd-item"><div class="cmd-name">ریست خدافظی</div><div class="cmd-desc">ریست متن خداحافظی</div></div>
+          <div class="cmd-item"><div class="cmd-name">ریست خوشامدگویی</div><div class="cmd-desc">ریست خوش‌آمدگویی</div></div>
+          <div class="cmd-item"><div class="cmd-name">ریست بنر</div><div class="cmd-desc">ریست بنر</div></div>
+          <div class="cmd-item"><div class="cmd-name">ریست علامت</div><div class="cmd-desc">ریست علامت ↺</div></div>
+          <div class="cmd-item"><div class="cmd-name">ریست فونت</div><div class="cmd-desc">ریست فونت</div></div>
+          <div class="cmd-item"><div class="cmd-name">ریست کلید</div><div class="cmd-desc">ریست لیست کلید</div></div>
+          <div class="cmd-item"><div class="cmd-name">ریست شکل</div><div class="cmd-desc">ریست شکل متن</div></div>
+          <div class="cmd-item"><div class="cmd-name">لیست ویژه</div><div class="cmd-desc">لیست ادمین‌های ویژه</div></div>
+          <div class="cmd-item"><div class="cmd-name">لیست سکوت</div><div class="cmd-desc">نمایش لیست سکوت</div></div>
+          <div class="cmd-item"><div class="cmd-name">لیست معاف</div><div class="cmd-desc">نمایش لیست معاف</div></div>
+          <div class="cmd-item"><div class="cmd-name">لیست کیل</div><div class="cmd-desc">نمایش لیست کیل</div></div>
+          <div class="cmd-item"><div class="cmd-name">لیست کلید</div><div class="cmd-desc">نمایش لیست کلید</div></div>
+          <div class="cmd-item"><div class="cmd-name">لیست فیلتر</div><div class="cmd-desc">لیست کلمات فیلتر</div></div>
+          <div class="cmd-item"><div class="cmd-name">لیست متادیتا</div><div class="cmd-desc">نحوه استفاده از متادیتا</div></div>
+          <div class="cmd-item"><div class="cmd-name">لیست ادمین</div><div class="cmd-desc">نمایش لیست ادمین‌ها</div></div>
+          <div class="cmd-item"><div class="cmd-name">لیست قفل</div><div class="cmd-desc">نمایش لیست قفل‌ها</div></div>
+          <div class="cmd-item"><div class="cmd-name">لیست عضویت</div><div class="cmd-desc">لیست عضویت اجباری</div></div>
+          <div class="cmd-item"><div class="cmd-name">لیست یادداشت</div><div class="cmd-desc">نمایش یادداشت‌ها</div></div>
+          <div class="cmd-item"><div class="cmd-name">لیست تایمر</div><div class="cmd-desc">نمایش تایمرها</div></div>
+          <div class="cmd-item"><div class="cmd-name">لیست تگ</div><div class="cmd-desc">نمایش لیست تگ‌ها</div></div>
+          <div class="cmd-item"><div class="cmd-name">اپدیت لیست ادمین</div><div class="cmd-desc">بروزرسانی لیست ادمین</div></div>
+          <div class="cmd-item"><div class="cmd-name">حذف پیام مدیریتی</div><div class="cmd-desc">حذف پیام‌های مدیریتی</div></div>
+          <div class="cmd-item"><div class="cmd-name">حذف پیام ربات</div><div class="cmd-desc">حذف پیام‌های ربات</div></div>
+          <div class="cmd-item"><div class="cmd-name">بررسی مجدد عضویت</div><div class="cmd-desc">ریست چک عضویت</div></div>
+          <div class="cmd-item"><div class="cmd-name">اپدیت گروه</div><div class="cmd-desc">بروزرسانی نام گروه</div></div>
+          <div class="cmd-item"><div class="cmd-name">باز کردن قفل ها</div><div class="cmd-desc">باز کردن همه قفل‌ها</div></div>
+          <div class="cmd-item"><div class="cmd-name">بستن قفل ها</div><div class="cmd-desc">بستن همه قفل‌ها</div></div>
+          <div class="cmd-item"><div class="cmd-name">باز کردن دستورات</div><div class="cmd-desc">فعال کردن همه دستورات</div></div>
+          <div class="cmd-item"><div class="cmd-name">بستن دستورات</div><div class="cmd-desc">غیرفعال کردن همه</div></div>
+          <div class="cmd-item"><div class="cmd-name">باز/بستن داشبورد</div><div class="cmd-desc">تغییر وضعیت داشبورد</div></div>
+          <div class="cmd-item"><div class="cmd-name">حذف علامت</div><div class="cmd-desc">حذف علامت انتهای پیام</div></div>
+          <div class="cmd-item"><div class="cmd-name">وضعیت گروه · گپ</div><div class="cmd-desc">وضعیت کامل گروه</div></div>
+        </div>
+      </div>
+
+      <div class="cmd-block type-reply">
+        <div class="cmd-block-title"><span class="title-icon">↩️</span> دستورات ریپلای مدیریتی</div>
+        <div class="cmd-grid">
+          <div class="cmd-item"><div class="cmd-name">بن</div><div class="cmd-desc">بن کردن کاربر</div></div>
+          <div class="cmd-item"><div class="cmd-name">پین</div><div class="cmd-desc">پین کردن پیام</div></div>
+          <div class="cmd-item"><div class="cmd-name">ارتقا</div><div class="cmd-desc">ادمین کردن کاربر</div></div>
+          <div class="cmd-item"><div class="cmd-name">برکناری</div><div class="cmd-desc">برکناری از ادمینی</div></div>
+          <div class="cmd-item"><div class="cmd-name">سکوت</div><div class="cmd-desc">اضافه به لیست سکوت</div></div>
+          <div class="cmd-item"><div class="cmd-name">معاف</div><div class="cmd-desc">اضافه به لیست معاف</div></div>
+          <div class="cmd-item"><div class="cmd-name">کیل</div><div class="cmd-desc">اضافه به لیست کیل</div></div>
+          <div class="cmd-item"><div class="cmd-name">اخطار</div><div class="cmd-desc">اخطار به کاربر</div></div>
+          <div class="cmd-item"><div class="cmd-name">امار</div><div class="cmd-desc">اطلاعات کاربر</div></div>
+          <div class="cmd-item"><div class="cmd-name">رفع محدودیت</div><div class="cmd-desc">آنبن کاربر</div></div>
+          <div class="cmd-item"><div class="cmd-name">حذف اخطار</div><div class="cmd-desc">پاک کردن اخطار</div></div>
+          <div class="cmd-item"><div class="cmd-name">حذف سکوت</div><div class="cmd-desc">حذف از لیست سکوت</div></div>
+          <div class="cmd-item"><div class="cmd-name">حذف معاف</div><div class="cmd-desc">حذف از لیست معاف</div></div>
+          <div class="cmd-item"><div class="cmd-name">حذف کیل</div><div class="cmd-desc">حذف از لیست کیل</div></div>
+          <div class="cmd-item"><div class="cmd-name">تنظیم خوشامدگویی</div><div class="cmd-desc">تنظیم متن خوش‌آمدگویی</div></div>
+          <div class="cmd-item"><div class="cmd-name">تنظیم خدافظی</div><div class="cmd-desc">تنظیم متن خداحافظی</div></div>
+          <div class="cmd-item"><div class="cmd-name">تنظیم قوانین</div><div class="cmd-desc">تنظیم قوانین</div></div>
+          <div class="cmd-item"><div class="cmd-name">تنظیم لقب · ثبت لقب</div><div class="cmd-desc">تنظیم لقب کاربر</div></div>
+          <div class="cmd-item"><div class="cmd-name">تنظیم اصل · ثبت اصل</div><div class="cmd-desc">تنظیم اصل کاربر</div></div>
+          <div class="cmd-item"><div class="cmd-name">Info</div><div class="cmd-desc">اطلاعات خام پیام</div></div>
+          <div class="cmd-item"><div class="cmd-name">حذف لقب</div><div class="cmd-desc">حذف لقب کاربر</div></div>
+          <div class="cmd-item"><div class="cmd-name">حذف اصل</div><div class="cmd-desc">حذف اصل کاربر</div></div>
+          <div class="cmd-item"><div class="cmd-name">تنظیم بنر</div><div class="cmd-desc">تنظیم بنر گروه</div></div>
+          <div class="cmd-item"><div class="cmd-name">طول پیام</div><div class="cmd-desc">نمایش طول پیام</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ OWNER PANEL ══ -->
+    <div class="cmd-panel" id="panel-owner">
+      <div class="cmd-count-badge badge-owner">👑 سطح دسترسی مالک و بالاتر</div>
+
+      <div class="cmd-block type-owner-cmd">
+        <div class="cmd-block-title"><span class="title-icon">⚡</span> دستورات اختصاصی مالک</div>
+        <div class="cmd-grid">
+          <div class="cmd-item"><div class="cmd-name">فعال / غیر فعال</div><div class="cmd-desc">روشن/خاموش ربات در گروه</div></div>
+          <div class="cmd-item"><div class="cmd-name">Multi commands</div><div class="cmd-desc">اجرای چند دستور همزمان</div></div>
+          <div class="cmd-item"><div class="cmd-name">لیست کلمات</div><div class="cmd-desc">لیست کلمات شخصی</div></div>
+          <div class="cmd-item"><div class="cmd-name">فایل کلمات</div><div class="cmd-desc">فایل کلمات شخصی</div></div>
+          <div class="cmd-item"><div class="cmd-name">فایل امار</div><div class="cmd-desc">دریافت فایل آمار</div></div>
+          <div class="cmd-item"><div class="cmd-name">فایل گپ</div><div class="cmd-desc">فایل اطلاعات گروه‌ها</div></div>
+          <div class="cmd-item"><div class="cmd-name">اپدیت دیتا</div><div class="cmd-desc">ذخیره اطلاعات در فایل</div></div>
+          <div class="cmd-item"><div class="cmd-name">بکاپ دیتا</div><div class="cmd-desc">بکاپ از اطلاعات</div></div>
+          <div class="cmd-item"><div class="cmd-name">ریست تنظیمات</div><div class="cmd-desc">ریست کامل تنظیمات گروه</div></div>
+          <div class="cmd-item"><div class="cmd-name" style="color:#ff6060;">RESETBOT</div><div class="cmd-desc">پاک کردن کامل اطلاعات ربات (نیاز به تأیید)</div></div>
+          <div class="cmd-item"><div class="cmd-name" style="color:#ff6060;">RESETINFO</div><div class="cmd-desc">پاک کردن اطلاعات گروه‌ها (نیاز به تأیید)</div></div>
+          <div class="cmd-item"><div class="cmd-name" style="color:#ff6060;">RESETUSERS</div><div class="cmd-desc">پاک کردن آمار کاربران (نیاز به تأیید)</div></div>
+          <div class="cmd-item"><div class="cmd-name" style="color:#ff6060;">RESETWORDS</div><div class="cmd-desc">پاک کردن کلمات شخصی (نیاز به تأیید)</div></div>
+        </div>
+      </div>
+
+      <div class="cmd-block type-owner-reply">
+        <div class="cmd-block-title"><span class="title-icon">↩️</span> دستورات ریپلای مخصوص مالک و ویژه</div>
+        <div class="cmd-grid">
+          <div class="cmd-item"><div class="cmd-name">ویژه</div><div class="cmd-desc">ارتقا به ادمین ویژه</div></div>
+          <div class="cmd-item"><div class="cmd-name">مالک</div><div class="cmd-desc">انتقال مالکیت گروه</div></div>
+          <div class="cmd-item"><div class="cmd-name">برکناری</div><div class="cmd-desc">برکناری از هر مقامی</div></div>
+          <div class="cmd-item"><div class="cmd-name">بن</div><div class="cmd-desc">بن کردن کاربر</div></div>
+          <div class="cmd-item"><div class="cmd-name">رفع محدودیت</div><div class="cmd-desc">آنبن کردن کاربر</div></div>
+          <div class="cmd-item"><div class="cmd-name">پین</div><div class="cmd-desc">پین کردن پیام</div></div>
+          <div class="cmd-item"><div class="cmd-name">ارتقا</div><div class="cmd-desc">ادمین معمولی کردن</div></div>
+          <div class="cmd-item"><div class="cmd-name">سکوت</div><div class="cmd-desc">اضافه به لیست سکوت</div></div>
+          <div class="cmd-item"><div class="cmd-name">معاف</div><div class="cmd-desc">اضافه به لیست معاف</div></div>
+          <div class="cmd-item"><div class="cmd-name">کیل</div><div class="cmd-desc">اضافه به لیست کیل</div></div>
+          <div class="cmd-item"><div class="cmd-name">اخطار</div><div class="cmd-desc">اخطار به کاربر</div></div>
+          <div class="cmd-item"><div class="cmd-name">حذف اخطار</div><div class="cmd-desc">پاک کردن اخطارها</div></div>
+          <div class="cmd-item"><div class="cmd-name">حذف سکوت</div><div class="cmd-desc">حذف از لیست سکوت</div></div>
+          <div class="cmd-item"><div class="cmd-name">حذف معاف</div><div class="cmd-desc">حذف از لیست معاف</div></div>
+          <div class="cmd-item"><div class="cmd-name">حذف کیل</div><div class="cmd-desc">حذف از لیست کیل</div></div>
+          <div class="cmd-item"><div class="cmd-name">تنظیم خوشامدگویی</div><div class="cmd-desc">تنظیم متن خوش‌آمدگویی</div></div>
+          <div class="cmd-item"><div class="cmd-name">تنظیم خدافظی</div><div class="cmd-desc">تنظیم متن خداحافظی</div></div>
+          <div class="cmd-item"><div class="cmd-name">تنظیم قوانین</div><div class="cmd-desc">تنظیم قوانین گروه</div></div>
+          <div class="cmd-item"><div class="cmd-name">تنظیم بنر</div><div class="cmd-desc">تنظیم بنر گروه</div></div>
+          <div class="cmd-item"><div class="cmd-name">تنظیم لقب · ثبت لقب</div><div class="cmd-desc">تنظیم لقب کاربر</div></div>
+          <div class="cmd-item"><div class="cmd-name">تنظیم اصل · ثبت اصل</div><div class="cmd-desc">تنظیم اصل کاربر</div></div>
+          <div class="cmd-item"><div class="cmd-name">حذف لقب</div><div class="cmd-desc">حذف لقب کاربر</div></div>
+          <div class="cmd-item"><div class="cmd-name">حذف اصل</div><div class="cmd-desc">حذف اصل کاربر</div></div>
+          <div class="cmd-item"><div class="cmd-name">سیو</div><div class="cmd-desc">ذخیره رسانه از ریپلای</div></div>
+          <div class="cmd-item"><div class="cmd-name">طول پیام</div><div class="cmd-desc">نمایش تعداد کاراکترهای پیام</div></div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+  <!-- ══ END COMMANDS ══ -->
 
   <!-- CONTACT -->
   <div class="contact-wrap">
@@ -904,6 +1296,17 @@ body {
 
 <!-- ══════════════════════════════════════════ -->
 <script>
+// ── TAB SWITCHER ──
+function switchTab(tab, btn) {
+  document.querySelectorAll('.cmd-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.cmd-tab').forEach(b => {
+    b.classList.remove('active-user','active-admin','active-owner');
+  });
+  document.getElementById('panel-' + tab).classList.add('active');
+  const map = { user:'active-user', admin:'active-admin', owner:'active-owner' };
+  btn.classList.add(map[tab]);
+}
+
 // Cursor
 const cursor = document.getElementById('cursor');
 const dot = document.getElementById('cursorDot');
